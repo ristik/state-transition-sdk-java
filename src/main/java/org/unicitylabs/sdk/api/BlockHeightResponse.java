@@ -1,18 +1,19 @@
 package org.unicitylabs.sdk.api;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import java.util.Objects;
 import org.unicitylabs.sdk.serializer.UnicityObjectMapper;
 import org.unicitylabs.sdk.serializer.json.JsonSerializationException;
 import org.unicitylabs.sdk.serializer.json.LongAsStringSerializer;
 
-import java.util.Objects;
-
 /**
- * Block height response.
+ * Block height response. The optional commitment count can lag the reported height.
  */
+@JsonIgnoreProperties("commitments")
 public class BlockHeightResponse {
 
   private final long blockNumber;
